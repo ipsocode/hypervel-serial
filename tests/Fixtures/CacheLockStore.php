@@ -13,6 +13,11 @@ use Hypervel\Contracts\Cache\LockProvider;
  */
 class CacheLockStore extends NoLockStore implements LockProvider
 {
+    public function supportsLocks(): bool
+    {
+        return true;
+    }
+
     public function lock(string $name, int $seconds = 0, ?string $owner = null): Lock
     {
         return new CacheLock($this, $name, $seconds, $owner);

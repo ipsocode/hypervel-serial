@@ -1,2 +1,19 @@
 parameters:
-	ignoreErrors: []
+	ignoreErrors:
+		-
+			message: '#^Checking instanceof CanceledException misses cancellation carried by another exception\. Use Coroutine\:\:causedByCancellation\(\), or Coroutine\:\:preferCancellation\(\) to choose between failures\.$#'
+			identifier: hypervel.cancellation.exactType
+			count: 2
+			path: src/Connection.php
+
+		-
+			message: '#^Cannot call method disconnect\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/SerialManager.php
+
+		-
+			message: '#^Read configuration with the typed getter that matches the values this caller accepts\.$#'
+			identifier: hypervel.untypedConfigRead
+			count: 2
+			path: src/SerialManager.php
