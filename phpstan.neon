@@ -3,10 +3,13 @@
 # goes beyond the level components runs on its own source, one level at a time.
 includes:
     - phpstan-baseline.neon
-    # PHPStan support for Hypervel's helpers. The hypervel/components monorepo installed for
-    # development does not register it through `extra.phpstan` as the split packages do, so it is
-    # included by path.
-    - vendor/hypervel/components/src/foundation/extension.neon
+    # Hypervel's PHPStan extension (hypervel/phpstan, which hypervel/components replaces and
+    # ships at src/phpstan/), with the deprecation rules it bundles. The split package
+    # registers both through phpstan/extension-installer; development here installs the
+    # monorepo, whose root composer.json carries no `extra.phpstan` entry, and keeps the
+    # installer off, so both are included by path, as static-analysis.md says to without it.
+    - vendor/hypervel/components/src/phpstan/extension.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
 
 parameters:
     level: 9
