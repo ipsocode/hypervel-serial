@@ -74,7 +74,7 @@ class SerialManager extends MultipleInstanceManager
     public function getInstanceConfig(string $name): array
     {
         /** @var null|array<string, mixed> $config */
-        $config = $this->config->get("serial.connections.{$name}");
+        $config = $this->config->nullableArray("serial.connections.{$name}", null);
 
         $config ??= throw new InvalidArgumentException("Serial connection [{$name}] is not configured.");
 
@@ -89,7 +89,7 @@ class SerialManager extends MultipleInstanceManager
         $name ??= $this->getDefaultInstance();
 
         if (isset($this->instances[$name])) {
-            $this->instances[$name]->disconnect();
+            $this->connection($name)->disconnect();
         }
     }
 
@@ -195,6 +195,7 @@ class SerialManager extends MultipleInstanceManager
     protected function seconds(string $name, string $setting): float
     {
         $key = $this->key($name, $setting);
+        // @phpstan-ignore hypervel.untypedConfigRead (an int or a float is accepted, which no typed getter covers)
         $value = $this->config->get($key);
 
         if (! is_int($value) && ! is_float($value)) {

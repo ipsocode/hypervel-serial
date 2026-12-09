@@ -2,7 +2,6 @@
 # and extensions, without its monorepo's parallelism and stubs, at a stricter level: the package
 # goes beyond the level components runs on its own source, one level at a time.
 includes:
-    - phpstan-baseline.neon
     # Hypervel's PHPStan extension (hypervel/phpstan, which hypervel/components replaces and
     # ships at src/phpstan/), with the deprecation rules it bundles. The split package
     # registers both through phpstan/extension-installer; development here installs the

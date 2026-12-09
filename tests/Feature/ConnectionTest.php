@@ -603,6 +603,22 @@ class ConnectionTest extends TestCase
         }
     }
 
+    public function testAWrappedCancellationWhileReleasingTheLockIsNotHiddenByAnotherFailure(): void
+    {
+        $failure = new RuntimeException('The release failed.', previous: new CanceledException('Canceled.'));
+        $lock = m::mock(RefreshableLock::class);
+        $lock->shouldReceive('block')->once()->andReturn(true);
+        $lock->shouldReceive('release')->once()->andThrow($failure);
+        $connection = $this->connection(new FakeTransport, ['lock' => fn () => $lock]);
+
+        try {
+            $connection->exclusive(fn () => throw new LogicException('The callback failed.'));
+            $this->fail('The cancellation was hidden.');
+        } catch (RuntimeException $caught) {
+            $this->assertSame($failure, $caught);
+        }
+    }
+
     public function testProcessesSharingASequenceStoreRejectEachOthersLateReplies(): void
     {
         $store = $this->app->make('cache')->store('array');

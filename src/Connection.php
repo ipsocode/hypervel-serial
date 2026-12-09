@@ -353,7 +353,7 @@ class Connection
         try {
             $released = $lock->release();
         } catch (Throwable $exception) {
-            if ($failure === null || ($exception instanceof CanceledException && ! $failure instanceof CanceledException)) {
+            if (Coroutine::preferCancellation($failure, $exception) === $exception) {
                 throw $exception;
             }
 
